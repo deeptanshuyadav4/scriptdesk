@@ -1,4 +1,4 @@
-# Cross-site headers for Cloudflare Pages (and Netlify), so other agent sites can load
+# Cross-site headers for Cloudflare (Workers static assets or Pages) and Netlify, so other agent sites can load
 # this site's public agent files.
 /agent-manifest.json
   Access-Control-Allow-Origin: *
