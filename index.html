@@ -4,26 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <title>Script Desk · get a short script ready to record</title>
-    <meta name="description" content="Paste a short video script. The page times every line. An editor agent cuts for time and, with your OK, asks ClaimCheck, another agent site, to fact-check the riskiest lines. Your private brief never leaves the page.">
+    <title>Script Desk · time and fact-check a short video script</title>
+    <meta name="description" content="Paste a short video script. The page times every line against your target. An editor agent says what to cut and, with your OK, asks ClaimCheck, another agent site, to fact-check the riskiest lines. Your private brief never leaves the page.">
+    <meta property="og:title" content="Script Desk">
+    <meta property="og:description" content="Time a short video script line by line, then fact-check its riskiest lines on ClaimCheck, another agent site, after you allow it.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="assistant.css">
     <script type="module" src="script.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="hero.js"></script>
   </head>
   <body>
     <a class="skip" href="#draft-panel">Skip to the draft</a>
 
-    <header class="masthead">
-      <div class="wrap masthead-row">
+    <header class="site-head">
+      <div class="wrap site-head-row">
         <a class="brand" href="./" aria-label="Script Desk home">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M9 13h14M9 18h9"/><circle cx="24" cy="18" r="2.2"/></svg>
+          <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M3 10h18M3 15h9"/><path class="mark-target" d="M17 13v8"/></svg>
           <span>Script Desk</span>
         </a>
         <nav aria-label="Sections">
-          <a href="#draft-panel">Draft</a>
+          <a href="#desk">Draft</a>
           <a href="#cue-panel">Cue sheet</a>
           <a href="#outbox">Outbox</a>
           <a href="#assistant">Editor</a>
@@ -32,119 +38,149 @@
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow"><span class="rec" aria-hidden="true"></span>An agent site that calls another agent site</p>
-        <h1 id="hero-title">Ready to record?</h1>
-        <p class="lede">Paste a short video script. <strong>The page times every line</strong> against your target length. The editor agent says what to cut and, <strong>after you agree</strong>, asks <a href="https://deeptanshuyadav4.github.io/claimcheck/">ClaimCheck</a>, a fact-check site on another origin, to check your riskiest lines. <strong>Your private brief never leaves this page</strong>: the page's own code stops any request that contains it.</p>
-        <ul class="hero-facts" aria-label="How it works">
-          <li><span class="pill pill-teal">Runs in your browser</span> on your own model key</li>
-          <li><span class="pill pill-amber">Asks first</span> before it contacts another site</li>
-          <li><span class="pill pill-ink">Shows its outbox</span>: every request, word for word</li>
+    <main>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <ul class="meta-row" aria-label="About this site">
+          <li><strong>Script Desk</strong>An agent site on the open agentic web</li>
+          <li><strong>Partner of ClaimCheck</strong>A fact-check site on another origin</li>
+          <li><strong>Runs in your browser</strong>On your own model key</li>
+          <li><strong>Open Agentic Web Challenge</strong>Cognizant, 2026</li>
         </ul>
-      </section>
 
-      <div class="desk-grid">
-        <section id="draft-panel" class="card" aria-labelledby="draft-title">
-          <div class="card-head">
-            <h2 id="draft-title"><span class="num" aria-hidden="true">1</span>Draft</h2>
-            <span class="hint">Yours. Sent to your AI provider when you ask the editor.</span>
-          </div>
-          <label class="sr" for="draft">Draft script</label>
-          <textarea id="draft" rows="10" spellcheck="true" placeholder="Paste your script here: one spoken sentence after another."></textarea>
-          <div class="controls">
-            <label>Target
-              <select id="target">
-                <option value="30">30 s</option>
-                <option value="45">45 s</option>
-                <option value="60" selected>60 s</option>
-                <option value="90">90 s</option>
-              </select>
-            </label>
-            <label>Pace
-              <select id="pace">
-                <option value="140">140 words/min · calm</option>
-                <option value="160" selected>160 words/min · usual</option>
-                <option value="180">180 words/min · fast</option>
-              </select>
-            </label>
-            <span class="spacer"></span>
-            <button type="button" id="sample-button" class="btn btn-quiet">Try the sample</button>
-            <button type="button" id="clear-button" class="btn btn-quiet">Clear</button>
-          </div>
-          <div class="meter" id="meter" aria-live="polite">
-            <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div><div class="meter-target"></div></div>
-            <p class="meter-text" id="meter-text">Paste a draft to time it.</p>
-          </div>
-        </section>
-
-        <section id="brief-panel" class="card card-private" aria-labelledby="brief-title">
-          <div class="card-head">
-            <h2 id="brief-title"><span class="num num-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>Private brief</h2>
-            <span class="hint">Stays on this page.</span>
-          </div>
-          <label class="sr" for="brief">Private brief</label>
-          <textarea id="brief" rows="4" placeholder="Notes for you and the editor only: sponsor talks, audience, what you cannot say yet."></textarea>
-          <p class="fine">The editor may read this for context. Before any request leaves for another site, <code>desk.js</code> compares it with this brief and <strong>stops it</strong> if it shares three words in a row, or a number, that your draft doesn't have.</p>
-        </section>
-
-        <section id="cue-panel" class="card card-wide" aria-labelledby="cue-title">
-          <div class="card-head">
-            <h2 id="cue-title"><span class="num" aria-hidden="true">2</span>Cue sheet</h2>
-            <span class="hint">Timed by the page's code. Notes by the editor, after you approve them.</span>
-          </div>
-          <p id="cue-summary" class="cue-summary">No draft yet.</p>
-          <div id="review-bar" class="review-bar" role="group" aria-labelledby="review-title" hidden>
-            <p class="review-title" id="review-title">The editor wants to add these notes to your cue sheet.</p>
-            <p class="review-sub" id="review-sub"></p>
-            <div class="review-actions">
-              <button type="button" id="apply-button" class="btn btn-primary">Add the notes</button>
-              <button type="button" id="discard-button" class="btn btn-quiet">Don't add them</button>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Get a <span class="nowrap">30-second</span> script ready to record.</h1>
+            <p class="lede">Paste a short video script. Script Desk times every line against your target, and an editor agent says what to cut. With your OK, it sends your riskiest lines to <a href="https://deeptanshuyadav4.github.io/claimcheck/">ClaimCheck</a> for a Wikipedia fact-check. Your private brief stays on this page.</p>
+            <div class="hero-actions">
+              <button type="button" id="hero-sample" class="btn btn-primary">Try the sample script</button>
+              <a class="btn btn-quiet" href="#spec-checks">See the spec checks</a>
             </div>
           </div>
-          <ol id="cue" class="cue" aria-label="Lines of the draft"></ol>
-          <div class="cue-foot">
-            <span class="legend"><span class="flag flag-number">number</span><span class="flag flag-absolute">absolute</span> lines are the ones worth fact-checking.</span>
-            <button type="button" id="clear-notes-button" class="btn btn-quiet btn-small" hidden>Clear notes</button>
-          </div>
-        </section>
-      </div>
 
-      <section id="outbox" class="card card-outbox" aria-labelledby="outbox-title">
-        <div class="card-head">
-          <h2 id="outbox-title"><span class="num" aria-hidden="true">3</span>Outbox: what leaves this page</h2>
-          <span class="hint">Written by the page's code, not by the AI.</span>
-        </div>
-        <div class="outbox-grid">
-          <div>
-            <h3>Next request to ClaimCheck</h3>
-            <p class="fine">Built by the page from your lines with a number or an absolute word. The editor copies it as it is.</p>
-            <pre id="next-request" class="request">No line needs checking yet.</pre>
-            <p id="guard-status" class="guard guard-ok" role="status">Nothing from your private brief is in it.</p>
-          </div>
-          <div>
-            <h3>Requests to other sites</h3>
-            <ol id="outbox-log" class="outbox-log" aria-live="polite"><li class="empty">None yet. Each one appears here when its card does.</li></ol>
-          </div>
-          <div>
-            <h3>Hosts this page has contacted</h3>
-            <p class="fine">From the browser's own record of this page's requests. Your key goes only to your AI router, in its request header. ClaimCheck's hidden frame talks to Wikipedia from ClaimCheck's own origin, so those requests are not listed here.</p>
-            <ul id="hosts" class="hosts"><li class="empty">Loading…</li></ul>
+          <div class="hero-sheet" aria-label="The sample script, timed by the page">
+            <p class="sheet-head"><span>Sample: Formula One brakes</span><span>160 words/min</span></p>
+            <ol id="hero-cue" class="hero-cue"></ol>
+            <p id="hero-cue-sum" class="sheet-sum"></p>
           </div>
         </div>
       </section>
 
-      <section id="assistant" class="card agents" aria-labelledby="assistant-heading" data-state="loading">
-        <div class="card-head">
-          <h2 id="assistant-heading"><span class="num" aria-hidden="true">4</span>The editor</h2>
-          <span class="hint">AI · runs in this browser on your model key</span>
+      <section class="facts wrap" aria-label="What leaves this page">
+        <dl class="facts-list">
+          <div><dt>140 characters</dt><dd>The most text that goes to ClaimCheck per request. The page builds it from your own lines, word for word.</dd></div>
+          <div><dt>1 other site</dt><dd>deeptanshuyadav4.github.io, contacted only after you press Allow on the card.</dd></div>
+          <div><dt>0 keys shared</dt><dd>Your model key goes only to your AI router. ClaimCheck's agents run here, on that router.</dd></div>
+        </dl>
+      </section>
+
+      <section id="desk" class="desk wrap" aria-label="Desk">
+        <div class="desk-grid">
+          <section id="draft-panel" class="panel" aria-labelledby="draft-title">
+            <div class="panel-head">
+              <h2 id="draft-title">Draft</h2>
+              <p class="hint">Sent to your AI provider only when you run the editor.</p>
+            </div>
+            <label class="sr" for="draft">Draft script</label>
+            <textarea id="draft" rows="10" spellcheck="true" placeholder="Paste your script here, one spoken sentence after another."></textarea>
+            <div class="controls">
+              <label>Target
+                <select id="target">
+                  <option value="30" selected>30 s</option>
+                  <option value="45">45 s</option>
+                  <option value="60">60 s</option>
+                  <option value="90">90 s</option>
+                </select>
+              </label>
+              <label>Pace
+                <select id="pace">
+                  <option value="140">140 words/min, calm</option>
+                  <option value="160" selected>160 words/min, usual</option>
+                  <option value="180">180 words/min, fast</option>
+                </select>
+              </label>
+              <span class="controls-actions">
+                <button type="button" id="sample-button" class="btn btn-quiet">Try the sample</button>
+                <button type="button" id="clear-button" class="btn btn-text">Clear</button>
+              </span>
+            </div>
+            <div class="meter" id="meter" aria-live="polite">
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div><div class="meter-target"></div></div>
+              <p class="meter-text" id="meter-text">Paste a draft to time it.</p>
+            </div>
+          </section>
+
+          <section id="brief-panel" class="panel panel-private" aria-labelledby="brief-title">
+            <div class="panel-head">
+              <h2 id="brief-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private brief</h2>
+              <p class="hint">The page keeps this out of every request to another site.</p>
+            </div>
+            <label class="sr" for="brief">Private brief</label>
+            <textarea id="brief" rows="4" placeholder="Notes for you and the editor only: sponsor talks, audience, what you can't say yet."></textarea>
+            <p class="fine">The editor may read this for context. Before any request leaves for another site, <code>desk.js</code> compares it with this brief and stops it if it shares three words in a row, or a number, that your draft doesn't have.</p>
+          </section>
+
+          <section id="cue-panel" class="panel panel-cue" aria-labelledby="cue-title">
+            <div class="panel-head">
+              <h2 id="cue-title">Cue sheet</h2>
+              <p class="hint">Timed by the page's code. The editor's notes appear here once you approve them.</p>
+            </div>
+            <p id="cue-summary" class="cue-summary">Paste a draft, or press Try the sample, to fill this sheet.</p>
+            <div id="review-bar" class="review-bar" role="group" aria-labelledby="review-title" hidden>
+              <p class="review-title" id="review-title">The editor wants to add these notes to your cue sheet.</p>
+              <p class="review-sub" id="review-sub"></p>
+              <div class="review-actions">
+                <button type="button" id="apply-button" class="btn btn-primary">Add the notes</button>
+                <button type="button" id="discard-button" class="btn btn-quiet">Don't add them</button>
+              </div>
+            </div>
+            <ol id="cue" class="cue" aria-label="Lines of the draft" tabindex="0"></ol>
+            <div class="cue-foot">
+              <span class="legend">Lines marked <span class="flag flag-number">number</span> or <span class="flag flag-absolute">absolute</span> are the ones worth fact-checking.</span>
+              <button type="button" id="clear-notes-button" class="btn btn-text" hidden>Clear notes</button>
+            </div>
+          </section>
         </div>
-        <div class="run-row">
-          <button type="button" id="run-button" class="btn btn-primary">Run the desk</button>
-          <p class="fine"><code>script_editor</code> reads the cue sheet, asks <code>pace_coach</code> what to cut, and asks <strong>ClaimCheck</strong> (deeptanshuyadav4.github.io) to check the request shown in the outbox. You'll see a card first. ClaimCheck's agents then run here, in this browser, on your key.</p>
+      </section>
+
+      <section id="outbox" class="band" aria-labelledby="outbox-title">
+        <div class="wrap">
+          <div class="band-head">
+            <h2 id="outbox-title">Outbox: what leaves this page</h2>
+            <p class="hint">Written by the page's code, not by the AI.</p>
+          </div>
+          <div class="outbox-grid">
+            <div>
+              <h3>Next request to ClaimCheck</h3>
+              <p class="fine">Built by the page from your lines with a number or an absolute word. The editor copies it as it is.</p>
+              <pre id="next-request" class="request">No line needs checking yet.</pre>
+              <p id="guard-status" class="guard guard-ok" role="status">Nothing from your private brief is in it.</p>
+            </div>
+            <div>
+              <h3>Requests to other sites</h3>
+              <ol id="outbox-log" class="outbox-log" aria-live="polite"><li class="empty">None yet. Each one appears here when its card does.</li></ol>
+            </div>
+            <div>
+              <h3>Hosts this page has contacted</h3>
+              <p class="fine">From the browser's own record of this page's requests. Your key goes only to your AI router, in its request header. ClaimCheck's hidden frame talks to Wikipedia from ClaimCheck's own origin, so those requests are not listed here.</p>
+              <ul id="hosts" class="hosts"><li class="empty">Loading…</li></ul>
+            </div>
+          </div>
         </div>
-        <div id="assistant-key-note" class="key-note" tabindex="-1" hidden>Add your model key in AI model settings below first. Everything above the editor works without one.</div>
-        <p id="assistant-status" role="status">Connecting the editor… If this message stays, the editor could not load. You can still use the page directly.</p>
+      </section>
+
+      <section id="assistant" class="editor wrap agents" aria-labelledby="assistant-heading" data-state="loading">
+        <div class="editor-head">
+          <div class="panel-head">
+            <h2 id="assistant-heading">Editor</h2>
+            <p class="hint">AI, running in this browser on your model key.</p>
+          </div>
+          <div class="run-row">
+            <button type="button" id="run-button" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Run the desk</button>
+            <p class="fine"><code>script_editor</code> reads the cue sheet, asks <code>pace_coach</code> what to cut, and asks ClaimCheck (deeptanshuyadav4.github.io) to check the request shown in the Outbox. You'll see a card first. ClaimCheck's agents then run here, in this browser, on your key.</p>
+          </div>
+          <div id="assistant-key-note" class="key-note" tabindex="-1" hidden>Add your model key in AI model settings below first. Everything above the editor works without one.</div>
+          <p id="assistant-status" role="status">Connecting the editor… If this message stays, the editor could not load. You can still use the page directly.</p>
+        </div>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -155,33 +191,32 @@
         </div>
       </section>
 
-      <section id="spec-checks" class="card checks" aria-labelledby="checks-title">
-        <div class="card-head">
-          <h2 id="checks-title"><span class="num" aria-hidden="true">5</span>Spec checks, live</h2>
-          <span class="hint">Section 6 of the open agentic web spec. No key needed.</span>
+      <section id="spec-checks" class="checks wrap" aria-labelledby="checks-title">
+        <div class="checks-grid">
+          <div class="checks-side">
+            <h2 id="checks-title">Spec checks, run live</h2>
+            <p class="checks-intro">Section 6 of the open agentic web spec, tested here with no key. Each check calls the runtime function that a real call to ClaimCheck goes through, and shows what it returned or refused. No model is called and nothing from your draft is sent. The first two fetch ClaimCheck's public files, the same ones a real call fetches after you allow it.</p>
+            <button type="button" id="checks-button" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Fetch ClaimCheck's files and run the checks</button>
+          </div>
+          <ol id="checks-list" class="checks-list" aria-live="polite"></ol>
         </div>
-        <p class="fine checks-intro">Each check calls the runtime function that a real call to ClaimCheck goes through, and shows what it returned or refused. No model is called and nothing from your draft is sent. The first two fetch ClaimCheck's public files (manifest, network, links and its action bridge), the same files a real call fetches after you allow it.</p>
-        <button type="button" id="checks-button" class="btn btn-primary">Fetch ClaimCheck's files and run the checks</button>
-        <ol id="checks-list" class="checks-list" aria-live="polite"></ol>
       </section>
 
-      <section class="card how" aria-labelledby="how-title">
-        <div class="card-head">
-          <h2 id="how-title">How the two sites work together</h2>
-        </div>
+      <section class="how wrap" aria-labelledby="how-title">
+        <h2 id="how-title">How the two sites split the work</h2>
         <ol class="flow">
-          <li><span class="flow-host">Script Desk · this origin</span><strong>Your draft and brief</strong> stay in this page. The page times it and builds the request.</li>
-          <li><span class="flow-host">Consent card</span><strong>You see the request</strong> and the other site's host, and choose Allow or Decline. The page checks the request against your brief first.</li>
-          <li><span class="flow-host">ClaimCheck · deeptanshuyadav4.github.io</span><strong>Its agents run here</strong>, in this browser, on your router and key. ClaimCheck gets the request text, never the chat, your brief or your key.</li>
-          <li><span class="flow-host">Back on this page</span><strong>The page checks the notes</strong>: a fact note needs ClaimCheck's answer from this turn and a Wikipedia link. You approve them before they go on the cue sheet.</li>
+          <li><span class="flow-host">Script Desk, this origin</span><strong>Your draft and brief stay here.</strong> The page times the draft and builds the request.</li>
+          <li><span class="flow-host">Consent card</span><strong>You see the request</strong> and the other site's host, then choose Allow or Decline. The page checks the request against your brief first.</li>
+          <li><span class="flow-host">ClaimCheck, deeptanshuyadav4.github.io</span><strong>Its agents run in this browser</strong>, on your router and key. ClaimCheck gets the request text, never the chat, your brief or your key.</li>
+          <li><span class="flow-host">Back on this page</span><strong>The page checks the notes.</strong> A fact note needs ClaimCheck's answer from this turn and a Wikipedia link. You approve them before they reach the cue sheet.</li>
         </ol>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-row">
-        <p>Script Desk is the partner site of <a href="https://deeptanshuyadav4.github.io/claimcheck/">ClaimCheck</a>, built for the Open Agentic Web Challenge on the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web</a> runtime. Network URL: <code id="network-url">scriptdesk</code>.</p>
-        <p>Labels come from ClaimCheck and can vary between runs: treat them as a starting point. <a href="https://github.com/deeptanshuyadav4/scriptdesk">Source on GitHub</a> · Apache-2.0.</p>
+    <footer class="site-foot">
+      <div class="wrap foot-row">
+        <p>Script Desk is the partner site of <a href="https://deeptanshuyadav4.github.io/claimcheck/">ClaimCheck</a>, built for the Open Agentic Web Challenge on the <a href="https://github.com/cognizant-ai-labs/agentic-web">open agentic web</a> runtime. Network URL: <code id="network-url">scriptdesk</code></p>
+        <p>Labels come from ClaimCheck and can vary between runs, so treat them as a starting point. <a href="https://github.com/deeptanshuyadav4/scriptdesk">Source on GitHub</a>, Apache-2.0. Inter Tight and JetBrains Mono under the SIL Open Font License.</p>
       </div>
     </footer>
   </body>

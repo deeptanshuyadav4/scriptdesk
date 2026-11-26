@@ -2,3 +2,5 @@
 .assetsignore
 .nojekyll
 tests
+design-review
+docs
