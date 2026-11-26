@@ -1,0 +1,79 @@
+{
+  "brand": "Script Desk",
+  "networks": [
+    {
+      "name": "scriptdesk",
+      "front_man": "script_editor",
+      "hocon": "./scriptdesk.network.json",
+      "description": "Get a short video script ready to record: timing against your target length, and the facts checked by ClaimCheck, another agent site, after you agree.",
+      "tags": [
+        "agentified-website",
+        "video-script"
+      ],
+      "sample_queries": [
+        "Run the desk on my draft.",
+        "Does my draft fit in 45 seconds? Which lines should I cut?",
+        "Check the facts in my draft.",
+        "Write the whole script for me about black holes."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deeptanshuyadav4.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Script Desk calls one partner site, ClaimCheck (https://deeptanshuyadav4.github.io), and only after the visitor agrees on a card. This page also refuses any request that contains the visitor's private brief."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "scriptdesk",
+    "front_man": "script_editor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0E4D48"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "scriptdesk",
+        "front_man": "script_editor",
+        "aliases": [
+          "scriptdesk",
+          "script_editor"
+        ],
+        "url": "scriptdesk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_draft_state",
+      "add_desk_notes"
+    ]
+  }
+}

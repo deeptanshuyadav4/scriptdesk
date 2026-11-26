@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "scriptdesk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,133 @@
+/* Assistant layout and the runtime's colours, in Script Desk's studio palette.
+   Deep teal (--ns-primary) is the editor's ink. */
+
+/* The runtime reads these variables for its chat, settings and agent panels.
+   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
+   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
+   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
+   --ns-accent also underlines the chat header. */
+#agent-app {
+  --ns-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --ns-bg: #FBFCFB;
+  --ns-fg: #14201F;
+  --ns-primary: #0E4D48;
+  --ns-accent: #14201F;
+  --ns-border: #8A9997;
+  --ns-panelbg: #F2F5F4;
+  --ns-msgbg: #E7EDEB;
+  --ns-muted: #4A5856;
+}
+#agent-app .ns-title { font-family: var(--display); }
+
+/* Night studio. The runtime sets --ns-primary inline from the manifest's theme, so the dark
+   value needs !important. White text on #1F7A70 and #5C6B69 is at least 4.5:1. */
+@media (prefers-color-scheme: dark) {
+  #agent-app {
+    --ns-bg: #121918;
+    --ns-fg: #E4ECEA;
+    --ns-primary: #1F7A70 !important;
+    --ns-accent: #5C6B69;
+    --ns-border: #5E6F6C;
+    --ns-panelbg: #18211F;
+    --ns-msgbg: #1F2A28;
+    --ns-muted: #A9B8B5;
+  }
+  #agent-app .ns-input,
+  #agent-app input:not([type="checkbox"]):not([type="radio"]),
+  #agent-app select,
+  #agent-app textarea { background: var(--ns-panelbg); color: var(--ns-fg); border-color: var(--ns-border); }
+  #agent-app .ns-anode, #agent-app .ns-tbox, #agent-app .ns-widget, .ns-modal-card { background: var(--ns-panelbg); color: var(--ns-fg); }
+  #agent-app .ns-tbox.active { background: color-mix(in srgb, var(--ns-primary) 22%, var(--ns-panelbg)); }
+  #agent-app .ns-w-choice, #agent-app .ns-w-choice:disabled:hover, #agent-app .ns-row, #agent-app .ns-mact, .ns-modal-card pre { background: var(--ns-msgbg); }
+  #agent-app .ns-w-choice:hover:not(:disabled) { background: var(--ns-panelbg); }
+  #agent-app .ns-row pre { background: var(--ns-bg); border-color: var(--ns-border); }
+  #agent-app .ns-row.k-remote_call { background: #3A1E2E; }
+  #agent-app .ns-row.k-mcp_call { background: #16302C; }
+  #agent-app .ns-row.k-error, #agent-app .status-error { background: #3D1C17; }
+  #agent-app .ns-consent { background: #2F2A16; border-color: #B7791F; }
+  #agent-app .ns-consent-req { color: var(--ns-muted); }
+  #agent-app .ns-consent-actions button.ghost { color: #F0B860; border-color: #B7791F; }
+  #agent-app .ns-consent-done { color: #79CF9C; }
+  #agent-app .ns-linker { background: #1C2A40; border-color: #4B6FB0; }
+  #agent-app .ns-node.origin { background: #3A2C10; border-color: #B7791F; }
+  #agent-app .ns-hint.warn { color: #F0B860; }
+  .ns-modal-close { color: var(--ns-muted); }
+  #agent-app .ns-w-choice:disabled:hover { background: var(--ns-msgbg); }
+}
+
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Set the height once the runtime has mounted the chat, so a failed load leaves no
+   empty box. */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: min(720px, 82vh); min-height: 480px; }
+/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
+   --ns-bg, or bot replies lose their bubble. */
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+/* Site label rules add margins and bold text, and the inputs inside the labels inherit
+   the weight. */
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
+#agent-app .ns-w-label { font-family: inherit; }
+/* Site label rules add margins to chat form fields and make their options bold. */
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+/* The runtime sizes radio and multi-choice options but not the checkbox label. */
+#agent-app .ns-w-toggle { font-size: 13px; }
+/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
+#agent-app button { margin: 0; }
+/* Chat choices are buttons with a light background. A site's button color can hide their
+   titles. */
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+/* A site's button:hover background also reaches the runtime's plain buttons, behind
+   their dark text. Keep the runtime's own backgrounds. */
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+@media (prefers-color-scheme: light) { #agent-app .ns-w-choice:disabled:hover { background: #fafbfc; } }
+/* The runtime's message rule hides the partner consent card's own background, and its
+   Decline label then has too little contrast. */
+@media (prefers-color-scheme: light) { #agent-app .ns-consent { background: #fffbeb; } }
+/* While a consent card waits, the status line above it already says "Contacting", though
+   nothing has been sent. Hide it until the visitor answers. */
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
+   let the consent card's buttons shrink and split their labels. */
+#agent-app .ns-msg { overflow-wrap: break-word; }
+/* On a phone the consent card is too narrow for its three buttons in one row, and
+   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
+   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
+   wrapped buttons lined up on the left. */
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em var(--display); }
+body > dialog button { margin-right: 8px; }
+/* site.js's dialog: the details in two columns, and a plain decline button, so the two
+   choices do not look the same. */
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); border-top: 3px solid var(--teal); border-radius: 6px; padding: 24px; font: 16px var(--sans); }
+.assistant-review::backdrop { background: rgba(10, 20, 19, .55); }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  /* On a phone, each detail goes under its label, so an email is not split. */
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}
